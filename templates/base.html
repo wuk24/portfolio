@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ site_title }}</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("portfolio-theme");
+      if (saved === "dark" || saved === "light") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="site-brand">{{ profile.name }}</a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        {% if profile.skills %}<a href="#skills">Skills</a>{% endif %}
+        {% if profile.experience or profile.education %}<a href="#experience">Experience</a>{% endif %}
+        {% if projects %}<a href="#projects">Projects</a>{% endif %}
+        <a href="#contact">Contact</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme">Dark mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; {{ profile.name }}</span>
+      <div class="footer-links">
+        {% if profile.github %}<a href="{{ profile.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+        {% if profile.linkedin %}<a href="{{ profile.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+        {% if profile.email %}<a href="mailto:{{ profile.email }}">Email</a>{% endif %}
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/theme.js"></script>
+</body>
+</html>

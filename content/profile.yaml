@@ -1,0 +1,51 @@
+name: "Your Name"
+role: "Your Role or Major"
+headline: "A short one-sentence summary of what you build, study, or care about."
+location: "City, State"
+tagline: "Open to internships, research, or full-time opportunities."
+avatar: "img/avatar-placeholder.svg"
+
+about: |
+  Write one or two short paragraphs about yourself here. Mention your
+  background, the types of problems you enjoy solving, and what you are
+  currently studying or working on.
+
+  You can use standard Markdown formatting, such as [links](https://example.com),
+  **bold text**, or *italics*.
+
+skills_intro: "A brief overview of your core tools, languages, and areas of focus."
+
+skills:
+  - "Python"
+  - "SQL"
+  - "Data Analysis"
+  - "HTML & CSS"
+  - "Git & GitHub"
+  - "Technical Writing"
+
+experience:
+  - period: "Month Year - Present"
+    role: "Your Current Role"
+    organization: "Organization or Company Name"
+    description: >
+      Briefly describe what you worked on, the tools you used, and the
+      outcome or impact of your work.
+
+  - period: "Month Year - Month Year"
+    role: "Previous Role or Internship"
+    organization: "Organization or Company Name"
+    description: >
+      Summarize key responsibilities, completed deliverables, or skills
+      developed during this experience.
+
+education:
+  - period: "Year - Year"
+    degree: "B.S. in Your Field"
+    institution: "University Name"
+    description: >
+      Relevant coursework, honors, or areas of concentration.
+
+# Contact & Links
+email: "your.email@example.com"
+github: "https://github.com/yourusername"
+linkedin: "https://www.linkedin.com/in/yourusername"

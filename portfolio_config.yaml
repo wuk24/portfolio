@@ -1,0 +1,7 @@
+profile_file: content/profile.yaml
+
+projects:
+  - content/projects/project_1.yaml
+  - content/projects/project_2.yaml
+
+site_title: "Your Name | Portfolio"

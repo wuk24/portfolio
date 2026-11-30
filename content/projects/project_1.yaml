@@ -1,0 +1,28 @@
+title: "Project One Title"
+
+short_summary: >
+  A concise one- or two-sentence summary describing what this project does
+  and why it matters.
+
+tech_stack:
+  - Python
+  - Pandas
+  - Matplotlib
+
+problem_statement: >
+  Describe the problem or question this project addresses and why it is
+  important to solve.
+
+approach: >
+  Explain the data, methods, or architecture you used to build the solution.
+
+results_impact: >
+  Summarize key outcomes, metrics, or takeaways from the completed work.
+
+# Leave any unused URL blank ("") and that button will be hidden.
+repo_url: "https://github.com/yourusername/project-one"
+notebook_url: ""   # e.g. "https://github.com/yourusername/your-portfolio-repo/blob/main/notebooks/project_1.ipynb"
+colab_url: ""      # e.g. "https://colab.research.google.com/drive/YOUR_COLAB_ID"
+book_url: ""       # e.g. "https://yourusername.github.io/your-jupyter-book/"
+demo_url: ""
+image_path: "img/project-placeholder.svg"

@@ -1,0 +1,26 @@
+title: "Project Two Title"
+
+short_summary: >
+  A concise one- or two-sentence summary describing another project,
+  analysis, or application you built.
+
+tech_stack:
+  - SQL
+  - HTML
+  - CSS
+
+problem_statement: >
+  Describe the goal, context, or user need that motivated this project.
+
+approach: >
+  Outline the steps, tools, and design choices made while building it.
+
+results_impact: >
+  Share measurable results, lessons learned, or how the project is used.
+
+repo_url: "https://github.com/yourusername/project-two"
+notebook_url: ""
+colab_url: ""
+book_url: ""
+demo_url: "https://example.com"
+image_path: "img/project-placeholder.svg"

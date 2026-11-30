@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      {% if profile.role %}
+      <p class="hero-meta">
+        {{ profile.role }}{% if profile.location %} &middot; {{ profile.location }}{% endif %}
+      </p>
+      {% endif %}
+      <h1 class="hero-name">{{ profile.name }}</h1>
+      {% if profile.headline %}
+      <p class="hero-headline">{{ profile.headline }}</p>
+      {% endif %}
+      {% if profile.tagline %}
+      <p class="hero-tagline">{{ profile.tagline }}</p>
+      {% endif %}
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-secondary">Contact</a>
+      </div>
+    </div>
+    {% if profile.avatar %}
+    <div class="hero-avatar-wrap">
+      <img class="hero-avatar" src="{{ profile.avatar }}" alt="{{ profile.name }}" />
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if profile.about %}
+<section id="about" class="section">
+  <div class="container">
+    <h2 class="section-title">About</h2>
+    <div class="prose">{{ profile.about | safe }}</div>
+  </div>
+</section>
+{% endif %}
+
+{% if profile.skills %}
+<section id="skills" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Skills</h2>
+    {% if profile.skills_intro %}
+    <p class="section-intro">{{ profile.skills_intro }}</p>
+    {% endif %}
+    <ul class="tag-list">
+      {% for skill in profile.skills %}
+      <li class="tag">{{ skill }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% if profile.experience or profile.education %}
+<section id="experience" class="section">
+  <div class="container">
+    {% if profile.experience %}
+    <h2 class="section-title">Experience</h2>
+    <div class="entry-list">
+      {% for item in profile.experience %}
+      <article class="entry-card">
+        <div class="entry-header">
+          <div>
+            <h3 class="entry-role">{{ item.role }}</h3>
+            <p class="entry-org">{{ item.organization }}</p>
+          </div>
+          <span class="entry-period">{{ item.period }}</span>
+        </div>
+        {% if item.description %}
+        <p class="entry-desc">{{ item.description }}</p>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if profile.education %}
+    <h2 class="section-title section-subtitle">Education</h2>
+    <div class="entry-list">
+      {% for item in profile.education %}
+      <article class="entry-card">
+        <div class="entry-header">
+          <div>
+            <h3 class="entry-role">{{ item.degree }}</h3>
+            <p class="entry-org">{{ item.institution }}</p>
+          </div>
+          <span class="entry-period">{{ item.period }}</span>
+        </div>
+        {% if item.description %}
+        <p class="entry-desc">{{ item.description }}</p>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if projects %}
+<section id="projects" class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Projects</h2>
+    <div class="project-grid">
+      {% for project in projects %}
+      <article class="project-card">
+        {% if project.image_path %}
+        <img class="project-thumb" src="{{ project.image_path }}" alt="{{ project.title }}" />
+        {% endif %}
+        <h3 class="project-title">{{ project.title }}</h3>
+        <p class="project-summary">{{ project.short_summary }}</p>
+
+        {% if project.tech_stack %}
+        <ul class="tag-list tag-list-sm">
+          {% for tech in project.tech_stack %}
+          <li class="tag tag-sm">{{ tech }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if project.problem_statement or project.approach or project.results_impact %}
+        <details class="project-details">
+          <summary>More details</summary>
+          {% if project.problem_statement %}
+          <div class="detail-block">
+            <h4>Problem</h4>
+            <p>{{ project.problem_statement }}</p>
+          </div>
+          {% endif %}
+          {% if project.approach %}
+          <div class="detail-block">
+            <h4>Approach</h4>
+            <p>{{ project.approach }}</p>
+          </div>
+          {% endif %}
+          {% if project.results_impact %}
+          <div class="detail-block">
+            <h4>Results &amp; Impact</h4>
+            <p>{{ project.results_impact }}</p>
+          </div>
+          {% endif %}
+        </details>
+        {% endif %}
+
+        <div class="project-links">
+          {% if project.repo_url %}
+          <a href="{{ project.repo_url }}" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Repository</a>
+          {% endif %}
+          {% if project.notebook_url %}
+          <a href="{{ project.notebook_url }}" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Notebook</a>
+          {% endif %}
+          {% if project.colab_url %}
+          <a href="{{ project.colab_url }}" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Open in Colab</a>
+          {% endif %}
+          {% if project.book_url %}
+          <a href="{{ project.book_url }}" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Jupyter Book</a>
+          {% endif %}
+          {% if project.demo_url %}
+          <a href="{{ project.demo_url }}" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Live Demo</a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section id="contact" class="section">
+  <div class="container">
+    <h2 class="section-title">Contact</h2>
+    <p class="section-intro">Feel free to reach out via email or connect online.</p>
+    <div class="contact-links">
+      {% if profile.email %}
+      <a href="mailto:{{ profile.email }}" class="btn btn-primary">{{ profile.email }}</a>
+      {% endif %}
+      {% if profile.github %}
+      <a href="{{ profile.github }}" class="btn btn-secondary" target="_blank" rel="noopener">GitHub</a>
+      {% endif %}
+      {% if profile.linkedin %}
+      <a href="{{ profile.linkedin }}" class="btn btn-secondary" target="_blank" rel="noopener">LinkedIn</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
