@@ -1,13 +1,14 @@
-title: "Project One Title"
+title: "CrossLing"
 
 short_summary: >
-  A concise one- or two-sentence summary describing what this project does
-  and why it matters.
+  A research-focused search engine for non-English content with instant translation.
 
 tech_stack:
   - Python
-  - Pandas
-  - Matplotlib
+  - Git
+  - Groq
+  - StreamLit
+  - DeepL
 
 problem_statement: >
   Describe the problem or question this project addresses and why it is

@@ -1,13 +1,13 @@
-title: "Project Two Title"
+title: "Steady"
 
 short_summary: >
-  A concise one- or two-sentence summary describing another project,
-  analysis, or application you built.
+  An agent-powered personal planner where users can plan their digital schedule using natural language.
 
 tech_stack:
-  - SQL
-  - HTML
-  - CSS
+  - Python
+  - Supabase
+  - Git
+  - Qwen
 
 problem_statement: >
   Describe the goal, context, or user need that motivated this project.
