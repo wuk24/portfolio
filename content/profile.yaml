@@ -17,11 +17,11 @@ skills_intro: "A brief overview of your core tools, languages, and areas of focu
 
 skills:
   - "Python"
-  - "SQL"
-  - "Data Analysis"
-  - "HTML & CSS"
-  - "Git & GitHub"
-  - "Technical Writing"
+  - "Java"
+  - "C++"
+  - "Supabase"
+  - "GitHub"
+  - StreamLit
 
 experience:
   - period: "Month Year - Present"
